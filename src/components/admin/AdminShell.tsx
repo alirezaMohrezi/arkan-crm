@@ -21,6 +21,7 @@ const GROUPS = [
       { key: "contacts", label: "مخاطبان", href: "/admin/crm/contacts" },
       { key: "companies", label: "شرکت‌ها", href: "/admin/crm/companies" },
       { key: "deals", label: "معاملات", href: "/admin/crm/deals" },
+      { key: "exports", label: "صادرات", href: "/admin/crm/exports" },
       { key: "activities", label: "فعالیت‌ها", href: "/admin/crm/activities" },
       { key: "proposals", label: "پروپوزال‌ها", href: "/admin/crm/proposals" },
       { key: "contracts", label: "قراردادها", href: "/admin/crm/contracts" },
