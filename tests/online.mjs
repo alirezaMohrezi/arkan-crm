@@ -1,0 +1,24 @@
+import assert from "node:assert/strict";
+import { profiles, breakdown } from "../src/app/admin/crm/online/model.ts";
+import { capture, parseEntry } from "../src/app/attribution.ts";
+const url="https://shop.example/";
+const entry=capture(url+"?utm_source=Google&utm_medium=cpc&utm_campaign=fall","https://other.example/");
+assert.deepEqual(entry,{source:"google",medium:"cpc",campaign:"fall"});
+assert.equal(capture(url,"https://blog.example/private?name=abc").source,"blog.example");
+assert.equal(capture(url,url).source,"");
+assert.deepEqual(parseEntry("%"),{});
+assert.deepEqual(parseEntry(encodeURIComponent(JSON.stringify(entry))),{online_origin:entry});
+const contacts=[{id:"a",source:"website"},{id:"b",source:"website"},{id:"c",source:"manual"}];
+const origins=[{contact_id:"a",source:"google"}];
+const order={contact_id:"a",status:"paid",amount_toman:125,source:"sms",ordered_on:"2026-01-01"};
+const rows=profiles(contacts,[order,{...order,status:"refunded"},{...order,status:"cancelled"},
+ {...order,status:"pending"},{...order,status:"completed",source:""}],"2026-01-04",origins);
+assert.equal(rows.length,2);
+assert.equal(rows[0].days,3);
+assert.equal(rows[0].total,250);
+assert.equal(rows[1].count,0);
+const stats=new Map(breakdown(rows,origins));
+assert.deepEqual(stats.get("google"),{contacts:1,buyers:1,orders:0,revenue:0});
+assert.equal(stats.get("sms").revenue,125);
+assert.equal(stats.get("نامشخص").revenue,125);
+console.log("Online CRM checks passed");
