@@ -1,5 +1,7 @@
 "use server";
 
+import { cookies } from "next/headers";
+import { parseEntry } from "./attribution";
 import { getSupabaseAdmin } from "@/lib/supabase";
 import { leadSchema, type SubmitResult, type LeadFieldErrors, type LeadInput } from "@/lib/validation";
 
@@ -26,6 +28,7 @@ export async function submitLead(input: LeadInput): Promise<SubmitResult> {
 
   // ردیف آماده‌ی درج — هماهنگ با اسکیمای جدول leads
   const row = {
+    ...parseEntry(cookies().get("arkan_entry")?.value),
     full_name: data.full_name,
     phone: data.phone,
     email: data.email || null,
