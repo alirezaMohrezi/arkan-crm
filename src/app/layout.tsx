@@ -1,3 +1,4 @@
+import FirstVisit from "./FirstVisit";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -92,6 +93,7 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl" className={`${estedad.variable} ${vazirmatn.variable}`}>
       <body>
+        <FirstVisit />
         <a href="#main" className="skip-link">
           پرش به محتوای اصلی
         </a>
